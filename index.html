@@ -16,28 +16,25 @@
 
 :root{
     --blue:#2563eb;
-    --blue-light:#3b82f6;
+    --blue2:#3b82f6;
     --purple:#7c3aed;
-    --purple-light:#8b5cf6;
-    --bg:#080b18;
-    --card:#111629;
-    --card2:#151a31;
+    --purple2:#8b5cf6;
+    --bg:#070a16;
+    --card:#101528;
+    --card2:#151b32;
     --border:rgba(255,255,255,.08);
     --text:#f8fafc;
     --muted:#94a3b8;
-    --success:#22c55e;
-    --danger:#ef4444;
-}
-
-html{
-    scroll-behavior:smooth;
+    --green:#22c55e;
+    --red:#ef4444;
+    --yellow:#facc15;
 }
 
 body{
-    font-family:'Inter',sans-serif;
+    font-family:Inter,Arial,sans-serif;
     background:
-        radial-gradient(circle at 15% 10%,rgba(37,99,235,.13),transparent 28%),
-        radial-gradient(circle at 85% 15%,rgba(124,58,237,.14),transparent 30%),
+        radial-gradient(circle at 10% 10%,rgba(37,99,235,.15),transparent 28%),
+        radial-gradient(circle at 90% 10%,rgba(124,58,237,.15),transparent 30%),
         var(--bg);
     color:var(--text);
     min-height:100vh;
@@ -54,24 +51,242 @@ button{
     cursor:pointer;
 }
 
-.app{
-    display:flex;
-    min-height:100vh;
+.hidden{
+    display:none!important;
 }
 
-/* SIDEBAR */
+/* =========================
+   AUTH SCREEN
+========================= */
+
+.auth-screen{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    position:relative;
+    overflow:hidden;
+}
+
+.auth-bg{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+}
+
+.glow{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(5px);
+}
+
+.glow.one{
+    width:400px;
+    height:400px;
+    background:rgba(37,99,235,.16);
+    top:-160px;
+    left:-120px;
+}
+
+.glow.two{
+    width:450px;
+    height:450px;
+    background:rgba(124,58,237,.15);
+    right:-150px;
+    bottom:-180px;
+}
+
+.auth-card{
+    width:100%;
+    max-width:430px;
+    background:rgba(15,20,38,.88);
+    backdrop-filter:blur(25px);
+    border:1px solid var(--border);
+    border-radius:24px;
+    padding:35px;
+    position:relative;
+    z-index:2;
+    box-shadow:0 35px 100px rgba(0,0,0,.45);
+}
+
+.auth-logo{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:10px;
+    margin-bottom:30px;
+    font-size:24px;
+    font-weight:800;
+}
+
+.logo-icon{
+    width:42px;
+    height:42px;
+    display:grid;
+    place-items:center;
+    border-radius:13px;
+    background:linear-gradient(135deg,var(--blue),var(--purple));
+    box-shadow:0 12px 30px rgba(99,102,241,.35);
+}
+
+.gradient-text{
+    background:linear-gradient(90deg,#60a5fa,#a78bfa);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+}
+
+.auth-card h1{
+    text-align:center;
+    font-size:26px;
+    margin-bottom:8px;
+}
+
+.auth-subtitle{
+    text-align:center;
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.6;
+    margin-bottom:25px;
+}
+
+.auth-tabs{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    background:rgba(255,255,255,.04);
+    border-radius:10px;
+    padding:4px;
+    margin-bottom:20px;
+}
+
+.auth-tab{
+    border:0;
+    background:transparent;
+    color:#64748b;
+    padding:10px;
+    border-radius:8px;
+    font-size:12px;
+    font-weight:600;
+}
+
+.auth-tab.active{
+    background:linear-gradient(90deg,var(--blue),var(--purple));
+    color:white;
+}
+
+.auth-form{
+    display:none;
+}
+
+.auth-form.active{
+    display:block;
+}
+
+.input-group{
+    margin-bottom:15px;
+}
+
+.input-group label{
+    display:block;
+    color:#94a3b8;
+    font-size:10px;
+    margin-bottom:7px;
+}
+
+.input-wrapper{
+    position:relative;
+}
+
+.input-wrapper input,
+.input-group input,
+.input-group select{
+    width:100%;
+    border:1px solid var(--border);
+    background:rgba(255,255,255,.04);
+    color:white;
+    padding:12px;
+    border-radius:10px;
+    outline:none;
+}
+
+.input-wrapper input:focus,
+.input-group input:focus,
+.input-group select:focus{
+    border-color:#6366f1;
+    box-shadow:0 0 0 3px rgba(99,102,241,.08);
+}
+
+.password-toggle{
+    position:absolute;
+    right:10px;
+    top:9px;
+    border:0;
+    background:transparent;
+    color:#64748b;
+}
+
+.auth-button{
+    width:100%;
+    border:0;
+    color:white;
+    padding:13px;
+    border-radius:10px;
+    font-weight:700;
+    background:linear-gradient(135deg,var(--blue),var(--purple));
+    margin-top:5px;
+}
+
+.auth-button:hover{
+    transform:translateY(-1px);
+}
+
+.demo-box{
+    margin-top:18px;
+    padding:12px;
+    border:1px dashed rgba(99,102,241,.3);
+    border-radius:10px;
+    background:rgba(99,102,241,.05);
+    color:#94a3b8;
+    font-size:10px;
+    line-height:1.6;
+}
+
+.demo-box strong{
+    color:#c4b5fd;
+}
+
+.auth-error{
+    color:#fca5a5;
+    background:rgba(239,68,68,.08);
+    border:1px solid rgba(239,68,68,.2);
+    padding:10px;
+    border-radius:8px;
+    font-size:10px;
+    margin-bottom:15px;
+    display:none;
+}
+
+/* =========================
+   APP
+========================= */
+
+.app{
+    min-height:100vh;
+    display:flex;
+}
 
 .sidebar{
     width:250px;
-    background:rgba(9,12,28,.88);
-    backdrop-filter:blur(20px);
-    border-right:1px solid var(--border);
-    padding:24px 15px;
     position:fixed;
     left:0;
     top:0;
     bottom:0;
     z-index:100;
+    padding:23px 15px;
+    background:rgba(8,12,27,.94);
+    backdrop-filter:blur(20px);
+    border-right:1px solid var(--border);
 }
 
 .logo{
@@ -83,56 +298,43 @@ button{
     margin:0 12px 35px;
 }
 
-.logo-icon{
-    width:38px;
-    height:38px;
-    display:grid;
-    place-items:center;
-    border-radius:12px;
-    background:linear-gradient(135deg,var(--blue),var(--purple));
-    box-shadow:0 10px 25px rgba(79,70,229,.3);
-}
-
-.logo span{
-    background:linear-gradient(90deg,#60a5fa,#a78bfa);
-    -webkit-background-clip:text;
-    color:transparent;
-}
-
 .menu-label{
     color:#64748b;
-    font-size:10px;
+    font-size:9px;
     font-weight:700;
     letter-spacing:1.5px;
-    padding:0 12px;
-    margin-bottom:10px;
+    margin:0 12px 9px;
 }
 
 .nav{
     display:flex;
     flex-direction:column;
-    gap:5px;
-    margin-bottom:30px;
+    gap:4px;
+    margin-bottom:27px;
 }
 
 .nav button{
+    width:100%;
     border:0;
     background:transparent;
     color:#94a3b8;
     padding:12px;
-    border-radius:11px;
+    border-radius:10px;
     display:flex;
     align-items:center;
-    gap:13px;
+    gap:12px;
     text-align:left;
-    font-size:13px;
-    transition:.25s;
+    font-size:12px;
 }
 
 .nav button:hover,
 .nav button.active{
     color:white;
-    background:linear-gradient(90deg,rgba(37,99,235,.2),rgba(124,58,237,.12));
+    background:linear-gradient(
+        90deg,
+        rgba(37,99,235,.2),
+        rgba(124,58,237,.12)
+    );
 }
 
 .nav button.active{
@@ -144,47 +346,62 @@ button{
     text-align:center;
 }
 
-.sidebar-bottom{
+.sidebar-user{
     position:absolute;
     left:15px;
     right:15px;
-    bottom:20px;
+    bottom:18px;
 }
 
 .user-mini{
     display:flex;
     align-items:center;
-    gap:10px;
-    padding:12px;
+    gap:9px;
+    padding:11px;
     border:1px solid var(--border);
-    border-radius:14px;
+    border-radius:13px;
     background:rgba(255,255,255,.03);
 }
 
 .avatar{
     width:36px;
     height:36px;
-    border-radius:50%;
+    flex-shrink:0;
     display:grid;
     place-items:center;
-    background:linear-gradient(135deg,#2563eb,#8b5cf6);
-    font-size:13px;
+    border-radius:50%;
+    background:linear-gradient(135deg,var(--blue),var(--purple));
+    font-size:11px;
     font-weight:700;
 }
 
-.user-mini-info{
+.user-info{
     flex:1;
-    overflow:hidden;
+    min-width:0;
 }
 
-.user-mini-info strong{
+.user-info strong{
     display:block;
-    font-size:12px;
+    font-size:11px;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
 }
 
-.user-mini-info small{
+.user-info small{
     color:#64748b;
-    font-size:10px;
+    font-size:9px;
+}
+
+.logout-mini{
+    border:0;
+    background:transparent;
+    color:#64748b;
+    font-size:15px;
+}
+
+.logout-mini:hover{
+    color:#f87171;
 }
 
 /* MAIN */
@@ -192,62 +409,57 @@ button{
 .main{
     margin-left:250px;
     width:calc(100% - 250px);
-    min-height:100vh;
 }
 
 .topbar{
-    height:72px;
-    padding:0 32px;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    border-bottom:1px solid var(--border);
-    background:rgba(8,11,24,.65);
-    backdrop-filter:blur(18px);
+    height:70px;
     position:sticky;
     top:0;
     z-index:50;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 30px;
+    background:rgba(7,10,22,.72);
+    backdrop-filter:blur(18px);
+    border-bottom:1px solid var(--border);
 }
 
 .search{
-    width:330px;
     position:relative;
-}
-
-.search input{
-    width:100%;
-    padding:11px 15px 11px 40px;
-    border:1px solid var(--border);
-    background:rgba(255,255,255,.04);
-    color:white;
-    border-radius:12px;
-    outline:none;
-}
-
-.search input:focus{
-    border-color:#6366f1;
+    width:330px;
 }
 
 .search-icon{
     position:absolute;
-    left:14px;
-    top:10px;
+    left:13px;
+    top:9px;
     color:#64748b;
+}
+
+.search input{
+    width:100%;
+    padding:10px 14px 10px 38px;
+    background:rgba(255,255,255,.04);
+    border:1px solid var(--border);
+    border-radius:10px;
+    color:white;
+    outline:none;
 }
 
 .top-actions{
     display:flex;
     align-items:center;
-    gap:10px;
+    gap:9px;
 }
 
 .icon-btn{
-    width:38px;
-    height:38px;
-    border-radius:10px;
+    width:36px;
+    height:36px;
     border:1px solid var(--border);
-    color:#cbd5e1;
     background:rgba(255,255,255,.03);
+    color:#cbd5e1;
+    border-radius:9px;
     display:grid;
     place-items:center;
 }
@@ -260,10 +472,8 @@ button{
     display:none;
 }
 
-/* CONTENT */
-
 .content{
-    padding:30px 32px 60px;
+    padding:30px;
 }
 
 .page{
@@ -278,106 +488,107 @@ button{
     display:flex;
     justify-content:space-between;
     align-items:center;
-    margin-bottom:28px;
+    gap:15px;
+    margin-bottom:25px;
 }
 
 .welcome h1{
-    font-size:29px;
-    margin-bottom:7px;
+    font-size:27px;
+    margin-bottom:6px;
 }
 
 .welcome p{
     color:var(--muted);
-    font-size:13px;
+    font-size:12px;
 }
 
 .primary-btn{
     border:0;
     color:white;
-    padding:12px 18px;
-    border-radius:11px;
+    padding:11px 17px;
+    border-radius:10px;
     font-weight:600;
+    font-size:11px;
     background:linear-gradient(135deg,var(--blue),var(--purple));
-    box-shadow:0 10px 30px rgba(79,70,229,.2);
+    box-shadow:0 10px 25px rgba(79,70,229,.2);
     transition:.2s;
 }
 
 .primary-btn:hover{
     transform:translateY(-2px);
-    box-shadow:0 14px 35px rgba(79,70,229,.35);
+    box-shadow:0 15px 35px rgba(79,70,229,.3);
 }
 
 /* HERO */
 
 .hero{
-    min-height:270px;
-    border-radius:22px;
+    min-height:265px;
     padding:35px;
+    position:relative;
+    overflow:hidden;
     display:flex;
     align-items:center;
-    overflow:hidden;
-    position:relative;
-    background:
-        linear-gradient(105deg,rgba(37,99,235,.9),rgba(91,33,182,.85)),
-        #2563eb;
-    margin-bottom:30px;
+    border-radius:21px;
+    background:linear-gradient(105deg,#2563eb,#5b21b6);
+    margin-bottom:25px;
 }
 
 .hero::before{
     content:"";
     position:absolute;
-    width:320px;
-    height:320px;
-    border:50px solid rgba(255,255,255,.07);
+    width:350px;
+    height:350px;
+    right:-90px;
+    top:-170px;
+    border:55px solid rgba(255,255,255,.07);
     border-radius:50%;
-    right:-50px;
-    top:-130px;
 }
 
 .hero::after{
     content:"";
     position:absolute;
-    width:180px;
-    height:180px;
-    background:rgba(255,255,255,.06);
+    width:220px;
+    height:220px;
+    right:160px;
+    bottom:-140px;
     border-radius:50%;
-    right:180px;
-    bottom:-90px;
+    background:rgba(255,255,255,.06);
 }
 
 .hero-content{
-    max-width:600px;
     position:relative;
     z-index:2;
+    max-width:620px;
 }
 
 .hero small{
-    font-size:11px;
+    font-size:9px;
+    letter-spacing:1.5px;
     font-weight:700;
-    letter-spacing:1px;
-    opacity:.8;
+    color:#dbeafe;
 }
 
 .hero h2{
-    font-size:36px;
+    font-size:34px;
     line-height:1.15;
     margin:10px 0;
 }
 
 .hero p{
     color:#dbeafe;
-    font-size:13px;
+    font-size:12px;
     line-height:1.7;
     max-width:500px;
 }
 
 .hero-btn{
-    margin-top:20px;
-    padding:11px 18px;
+    margin-top:18px;
     border:0;
     background:white;
     color:#4338ca;
-    border-radius:10px;
+    padding:11px 17px;
+    border-radius:9px;
+    font-size:11px;
     font-weight:700;
 }
 
@@ -386,58 +597,58 @@ button{
 .stats{
     display:grid;
     grid-template-columns:repeat(4,1fr);
-    gap:15px;
-    margin-bottom:32px;
+    gap:14px;
+    margin-bottom:28px;
 }
 
 .stat{
-    background:rgba(17,22,41,.85);
+    background:rgba(16,21,40,.88);
     border:1px solid var(--border);
-    border-radius:16px;
-    padding:19px;
+    border-radius:15px;
+    padding:17px;
 }
 
 .stat-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:13px;
+}
+
+.stat small{
+    color:#64748b;
+    font-size:9px;
+}
+
+.stat h3{
+    font-size:23px;
+}
+
+.stat-icon{
+    width:34px;
+    height:34px;
+    display:grid;
+    place-items:center;
+    background:rgba(99,102,241,.12);
+    border-radius:9px;
+}
+
+/* SECTIONS */
+
+.section-head{
     display:flex;
     justify-content:space-between;
     align-items:center;
     margin-bottom:15px;
 }
 
-.stat-icon{
-    width:38px;
-    height:38px;
-    display:grid;
-    place-items:center;
-    border-radius:10px;
-    background:rgba(99,102,241,.13);
-}
-
-.stat small{
-    color:#64748b;
-    font-size:11px;
-}
-
-.stat h3{
-    font-size:24px;
-}
-
-/* SECTION */
-
-.section-head{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    margin-bottom:18px;
-}
-
 .section-head h2{
-    font-size:19px;
+    font-size:18px;
 }
 
 .section-head a{
     color:#818cf8;
-    font-size:12px;
+    font-size:10px;
     cursor:pointer;
 }
 
@@ -445,56 +656,55 @@ button{
 
 .filters{
     display:flex;
-    gap:8px;
+    gap:7px;
     overflow:auto;
     margin-bottom:20px;
 }
 
 .filter{
-    padding:9px 15px;
-    border-radius:20px;
-    border:1px solid var(--border);
-    color:#94a3b8;
-    background:rgba(255,255,255,.03);
-    font-size:11px;
     white-space:nowrap;
+    border:1px solid var(--border);
+    background:rgba(255,255,255,.03);
+    color:#94a3b8;
+    padding:8px 14px;
+    border-radius:20px;
+    font-size:10px;
 }
 
 .filter.active{
-    color:white;
-    background:linear-gradient(90deg,#2563eb,#7c3aed);
+    background:linear-gradient(90deg,var(--blue),var(--purple));
     border-color:transparent;
+    color:white;
 }
 
-/* EVENT CARDS */
+/* EVENTS */
 
 .events-grid{
     display:grid;
     grid-template-columns:repeat(3,1fr);
-    gap:18px;
+    gap:17px;
 }
 
 .event-card{
-    background:rgba(17,22,41,.9);
-    border:1px solid var(--border);
-    border-radius:17px;
     overflow:hidden;
+    background:rgba(16,21,40,.9);
+    border:1px solid var(--border);
+    border-radius:16px;
     transition:.25s;
 }
 
 .event-card:hover{
-    transform:translateY(-5px);
+    transform:translateY(-4px);
     border-color:rgba(99,102,241,.4);
-    box-shadow:0 20px 45px rgba(0,0,0,.2);
+    box-shadow:0 20px 45px rgba(0,0,0,.22);
 }
 
 .event-image{
-    height:150px;
+    height:145px;
     position:relative;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:44px;
+    display:grid;
+    place-items:center;
+    font-size:43px;
 }
 
 .event-image.blue{
@@ -519,53 +729,54 @@ button{
 
 .event-tag{
     position:absolute;
-    top:12px;
-    left:12px;
-    background:rgba(0,0,0,.3);
-    backdrop-filter:blur(8px);
+    left:11px;
+    top:11px;
     padding:5px 8px;
     border-radius:6px;
-    font-size:9px;
-    font-weight:600;
+    background:rgba(0,0,0,.25);
+    backdrop-filter:blur(8px);
+    font-size:8px;
+    font-weight:700;
 }
 
 .favorite{
     position:absolute;
-    right:12px;
-    top:12px;
+    right:11px;
+    top:11px;
     width:28px;
     height:28px;
     border:0;
     border-radius:50%;
-    background:rgba(0,0,0,.3);
+    background:rgba(0,0,0,.25);
     color:white;
 }
 
 .event-body{
-    padding:16px;
+    padding:15px;
 }
 
 .event-date{
     color:#818cf8;
-    font-size:10px;
+    font-size:9px;
     font-weight:700;
     margin-bottom:7px;
 }
 
 .event-title{
-    font-size:15px;
+    font-size:14px;
+    font-weight:600;
     margin-bottom:8px;
 }
 
 .event-location{
     color:#64748b;
-    font-size:10px;
-    margin-bottom:15px;
+    font-size:9px;
+    margin-bottom:13px;
 }
 
 .event-footer{
     border-top:1px solid var(--border);
-    padding-top:13px;
+    padding-top:11px;
     display:flex;
     justify-content:space-between;
     align-items:center;
@@ -577,15 +788,15 @@ button{
 }
 
 .mini-avatar{
-    width:23px;
-    height:23px;
+    width:22px;
+    height:22px;
     border-radius:50%;
-    border:2px solid #111629;
-    margin-left:-6px;
+    border:2px solid #101528;
+    background:#334155;
     display:grid;
     place-items:center;
-    background:#334155;
-    font-size:8px;
+    font-size:7px;
+    margin-left:-6px;
 }
 
 .mini-avatar:first-child{
@@ -594,19 +805,19 @@ button{
 
 .event-price{
     color:#c4b5fd;
-    font-size:11px;
+    font-size:10px;
     font-weight:700;
 }
 
 .register-btn{
     width:100%;
     border:0;
-    margin-top:12px;
-    padding:9px;
+    background:linear-gradient(90deg,var(--blue),var(--purple));
     color:white;
-    background:linear-gradient(90deg,#2563eb,#7c3aed);
     border-radius:8px;
-    font-size:11px;
+    padding:9px;
+    margin-top:11px;
+    font-size:10px;
     font-weight:600;
 }
 
@@ -615,80 +826,78 @@ button{
 .dashboard-grid{
     display:grid;
     grid-template-columns:2fr 1fr;
-    gap:20px;
+    gap:17px;
 }
 
 .panel{
-    background:rgba(17,22,41,.88);
+    background:rgba(16,21,40,.88);
     border:1px solid var(--border);
-    border-radius:17px;
-    padding:20px;
+    border-radius:16px;
+    padding:19px;
 }
 
 .panel h3{
-    font-size:15px;
-    margin-bottom:18px;
+    font-size:14px;
+    margin-bottom:17px;
 }
 
 .chart{
-    height:220px;
+    height:210px;
     display:flex;
     align-items:flex-end;
-    gap:12px;
-    padding-top:20px;
+    gap:10px;
 }
 
 .bar-wrap{
-    flex:1;
     height:100%;
+    flex:1;
     display:flex;
     flex-direction:column;
     justify-content:flex-end;
-    gap:7px;
     align-items:center;
+    gap:6px;
 }
 
 .bar{
     width:100%;
-    max-width:35px;
+    max-width:34px;
     border-radius:7px 7px 2px 2px;
     background:linear-gradient(180deg,#8b5cf6,#2563eb);
 }
 
 .bar-label{
     color:#64748b;
-    font-size:9px;
+    font-size:8px;
 }
 
 .activity{
     display:flex;
     flex-direction:column;
-    gap:14px;
+    gap:15px;
 }
 
 .activity-item{
     display:flex;
+    gap:9px;
     align-items:center;
-    gap:10px;
 }
 
 .activity-icon{
-    width:34px;
-    height:34px;
-    border-radius:9px;
-    background:rgba(37,99,235,.12);
+    width:33px;
+    height:33px;
     display:grid;
     place-items:center;
+    border-radius:9px;
+    background:rgba(37,99,235,.1);
 }
 
 .activity-text{
-    flex:1;
-    font-size:10px;
+    font-size:9px;
 }
 
 .activity-text strong{
     display:block;
-    font-size:11px;
+    font-size:10px;
     margin-bottom:3px;
 }
 
@@ -704,38 +913,128 @@ button{
 
 table{
     width:100%;
-    border-collapse:collapse;
     min-width:600px;
+    border-collapse:collapse;
 }
 
 th,
 td{
     text-align:left;
-    padding:13px 10px;
+    padding:12px 9px;
     border-bottom:1px solid var(--border);
-    font-size:11px;
+    font-size:10px;
 }
 
 th{
     color:#64748b;
-    font-size:9px;
+    font-size:8px;
     text-transform:uppercase;
 }
 
 .status{
-    padding:5px 8px;
+    padding:5px 7px;
     border-radius:6px;
-    font-size:9px;
+    font-size:8px;
 }
 
-.status.confirmed{
-    background:rgba(34,197,94,.1);
+.confirmed{
     color:#4ade80;
+    background:rgba(34,197,94,.1);
 }
 
-.status.pending{
-    background:rgba(234,179,8,.1);
+.pending{
     color:#facc15;
+    background:rgba(250,204,21,.1);
+}
+
+/* TICKET */
+
+.ticket{
+    position:relative;
+    overflow:hidden;
+    background:linear-gradient(135deg,#172554,#4c1d95);
+    border-radius:17px;
+    padding:23px;
+    margin-bottom:17px;
+}
+
+.ticket::after{
+    content:"";
+    position:absolute;
+    width:170px;
+    height:170px;
+    border:27px solid rgba(255,255,255,.05);
+    border-radius:50%;
+    right:-55px;
+    top:-60px;
+}
+
+.ticket h2{
+    font-size:19px;
+    margin-bottom:7px;
+}
+
+.ticket p{
+    color:#cbd5e1;
+    font-size:10px;
+    margin-bottom:18px;
+}
+
+.ticket-info{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+}
+
+.ticket-info span{
+    display:block;
+    color:#94a3b8;
+    font-size:8px;
+    margin-bottom:4px;
+}
+
+.ticket-info strong{
+    font-size:10px;
+}
+
+.ticket-code{
+    border-top:1px dashed rgba(255,255,255,.25);
+    margin-top:18px;
+    padding-top:13px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.qr{
+    width:55px;
+    height:55px;
+    background:
+        repeating-linear-gradient(
+            45deg,
+            white 0 3px,
+            #111 3px 6px
+        );
+    border:5px solid white;
+}
+
+/* EMPTY */
+
+.empty{
+    grid-column:1/-1;
+    text-align:center;
+    padding:65px 20px;
+    color:#64748b;
+}
+
+.empty-icon{
+    font-size:38px;
+    margin-bottom:12px;
+}
+
+.empty h3{
+    color:#cbd5e1;
+    margin-bottom:6px;
 }
 
 /* MODAL */
@@ -744,9 +1043,9 @@ th{
     display:none;
     position:fixed;
     inset:0;
-    background:rgba(0,0,0,.65);
-    backdrop-filter:blur(8px);
     z-index:500;
+    background:rgba(0,0,0,.68);
+    backdrop-filter:blur(7px);
     align-items:center;
     justify-content:center;
     padding:20px;
@@ -764,7 +1063,7 @@ th{
     background:#101528;
     border:1px solid var(--border);
     border-radius:20px;
-    padding:25px;
+    padding:24px;
     box-shadow:0 30px 100px rgba(0,0,0,.5);
 }
 
@@ -772,31 +1071,31 @@ th{
     display:flex;
     justify-content:space-between;
     align-items:center;
-    margin-bottom:22px;
+    margin-bottom:20px;
 }
 
 .modal-head h2{
-    font-size:19px;
+    font-size:18px;
 }
 
 .close{
-    border:0;
-    background:rgba(255,255,255,.06);
-    color:white;
     width:32px;
     height:32px;
+    border:0;
     border-radius:8px;
+    background:rgba(255,255,255,.06);
+    color:white;
 }
 
 .form-group{
-    margin-bottom:15px;
+    margin-bottom:14px;
 }
 
 .form-group label{
     display:block;
     color:#94a3b8;
-    font-size:10px;
-    margin-bottom:7px;
+    font-size:9px;
+    margin-bottom:6px;
 }
 
 .form-group input,
@@ -816,102 +1115,35 @@ th{
 }
 
 .form-group textarea{
+    min-height:85px;
     resize:vertical;
-    min-height:90px;
 }
 
 .form-row{
     display:grid;
     grid-template-columns:1fr 1fr;
-    gap:12px;
-}
-
-/* TICKET */
-
-.ticket{
-    background:
-        linear-gradient(135deg,#172554,#4c1d95);
-    border-radius:17px;
-    padding:24px;
-    position:relative;
-    overflow:hidden;
-}
-
-.ticket::after{
-    content:"";
-    position:absolute;
-    width:160px;
-    height:160px;
-    border-radius:50%;
-    border:25px solid rgba(255,255,255,.05);
-    right:-50px;
-    top:-50px;
-}
-
-.ticket h2{
-    font-size:21px;
-    margin-bottom:8px;
-}
-
-.ticket p{
-    color:#cbd5e1;
-    font-size:11px;
-    margin-bottom:20px;
-}
-
-.ticket-info{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:15px;
-}
-
-.ticket-info span{
-    display:block;
-    color:#94a3b8;
-    font-size:9px;
-    margin-bottom:4px;
-}
-
-.ticket-info strong{
-    font-size:11px;
-}
-
-.ticket-code{
-    margin-top:20px;
-    border-top:1px dashed rgba(255,255,255,.25);
-    padding-top:15px;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-}
-
-.qr{
-    width:60px;
-    height:60px;
-    background:
-        repeating-linear-gradient(45deg,#fff 0 3px,#111 3px 6px);
-    border:5px solid white;
+    gap:11px;
 }
 
 /* TOAST */
 
 .toast{
     position:fixed;
-    right:25px;
-    bottom:25px;
-    background:#151a31;
-    border:1px solid rgba(99,102,241,.4);
-    padding:14px 17px;
-    border-radius:12px;
-    box-shadow:0 20px 50px rgba(0,0,0,.3);
+    right:22px;
+    bottom:22px;
+    z-index:1000;
     display:flex;
     align-items:center;
-    gap:10px;
-    transform:translateY(120px);
+    gap:9px;
+    background:#151a31;
+    border:1px solid rgba(99,102,241,.35);
+    padding:12px 15px;
+    border-radius:10px;
+    box-shadow:0 20px 50px rgba(0,0,0,.4);
+    transform:translateY(100px);
     opacity:0;
     transition:.3s;
-    z-index:1000;
-    font-size:12px;
+    font-size:10px;
 }
 
 .toast.show{
@@ -923,9 +1155,9 @@ th{
     color:#4ade80;
 }
 
-/* MOBILE */
+/* RESPONSIVE */
 
-@media(max-width:1000px){
+@media(max-width:1050px){
 
     .events-grid{
         grid-template-columns:repeat(2,1fr);
@@ -940,7 +1172,7 @@ th{
     }
 }
 
-@media(max-width:750px){
+@media(max-width:760px){
 
     .sidebar{
         transform:translateX(-100%);
@@ -974,16 +1206,14 @@ th{
 
     .welcome{
         align-items:flex-start;
-        gap:15px;
     }
 
     .welcome h1{
-        font-size:23px;
+        font-size:22px;
     }
 
     .hero{
         padding:25px;
-        min-height:250px;
     }
 
     .hero h2{
@@ -995,19 +1225,23 @@ th{
     }
 
     .stats{
-        gap:10px;
+        gap:9px;
     }
 
     .stat{
-        padding:14px;
+        padding:13px;
     }
 
     .stat h3{
-        font-size:20px;
+        font-size:19px;
     }
 
     .form-row{
         grid-template-columns:1fr;
+    }
+
+    .auth-card{
+        padding:25px 20px;
     }
 }
 </style>
@@ -1015,516 +1249,1081 @@ th{
 
 <body>
 
-<div class="app">
+<!-- =========================
+     LOGIN / REGISTER
+========================= -->
 
-<!-- SIDEBAR -->
+<section class="auth-screen" id="authScreen">
 
-<aside class="sidebar" id="sidebar">
-
-    <div class="logo">
-        <div class="logo-icon">✦</div>
-        <span>evently</span>
+    <div class="auth-bg">
+        <div class="glow one"></div>
+        <div class="glow two"></div>
     </div>
 
-    <div class="menu-label">MAIN MENU</div>
+    <div class="auth-card">
 
-    <nav class="nav">
-
-        <button class="active" onclick="showPage('home',this)">
-            <span class="nav-icon">⌂</span>
-            Overview
-        </button>
-
-        <button onclick="showPage('discover',this)">
-            <span class="nav-icon">◉</span>
-            Discover Events
-        </button>
-
-        <button onclick="showPage('tickets',this)">
-            <span class="nav-icon">🎟</span>
-            My Tickets
-        </button>
-
-        <button onclick="showPage('saved',this)">
-            <span class="nav-icon">♡</span>
-            Saved Events
-        </button>
-
-    </nav>
-
-    <div class="menu-label">HOSTING</div>
-
-    <nav class="nav">
-
-        <button onclick="showPage('dashboard',this)">
-            <span class="nav-icon">▥</span>
-            Host Dashboard
-        </button>
-
-        <button onclick="openCreateModal()">
-            <span class="nav-icon">＋</span>
-            Create Event
-        </button>
-
-        <button onclick="showPage('attendees',this)">
-            <span class="nav-icon">♙</span>
-            Attendees
-        </button>
-
-    </nav>
-
-    <div class="sidebar-bottom">
-
-        <div class="user-mini">
-            <div class="avatar">OG</div>
-
-            <div class="user-mini-info">
-                <strong>Oghenetejiri</strong>
-                <small>Event Organizer</small>
-            </div>
-
-            <span>⋮</span>
+        <div class="auth-logo">
+            <div class="logo-icon">✦</div>
+            <span class="gradient-text">evently</span>
         </div>
 
-    </div>
+        <h1 id="authTitle">Welcome back</h1>
 
-</aside>
+        <p class="auth-subtitle" id="authSubtitle">
+            Sign in to manage your events and discover new experiences.
+        </p>
 
-<!-- MAIN -->
+        <div class="auth-tabs">
 
-<main class="main">
+            <button
+                class="auth-tab active"
+                id="loginTab"
+                onclick="switchAuth('login')"
+            >
+                Login
+            </button>
 
-<header class="topbar">
-
-    <button class="icon-btn mobile-menu" onclick="toggleSidebar()">☰</button>
-
-    <div class="search">
-        <span class="search-icon">⌕</span>
-        <input
-            type="text"
-            placeholder="Search events..."
-            id="searchInput"
-            oninput="searchEvents()"
-        >
-    </div>
-
-    <div class="top-actions">
-
-        <button class="icon-btn" onclick="showToast('No new notifications')">
-            ♢
-        </button>
-
-        <button class="icon-btn">
-            ⚙
-        </button>
-
-        <div class="avatar">OG</div>
-
-    </div>
-
-</header>
-
-<div class="content">
-
-<!-- HOME -->
-
-<section class="page active" id="home">
-
-    <div class="welcome">
-
-        <div>
-            <h1>Good morning, Oghenetejiri 👋</h1>
-            <p>Discover amazing events or create an experience people will remember.</p>
-        </div>
-
-        <button class="primary-btn" onclick="openCreateModal()">
-            + Create Event
-        </button>
-
-    </div>
-
-    <div class="hero">
-
-        <div class="hero-content">
-
-            <small>YOUR NEXT EXPERIENCE STARTS HERE</small>
-
-            <h2>
-                Discover events.<br>
-                Create memories.
-            </h2>
-
-            <p>
-                Find conferences, concerts, workshops, meetups and experiences
-                happening around you.
-            </p>
-
-            <button class="hero-btn" onclick="showPage('discover',document.querySelectorAll('.nav button')[1])">
-                Explore Events →
+            <button
+                class="auth-tab"
+                id="registerTab"
+                onclick="switchAuth('register')"
+            >
+                Create Account
             </button>
 
         </div>
 
+        <div class="auth-error" id="authError"></div>
+
+        <!-- LOGIN -->
+
+        <form
+            class="auth-form active"
+            id="loginForm"
+            onsubmit="login(event)"
+        >
+
+            <div class="input-group">
+
+                <label>EMAIL ADDRESS</label>
+
+                <input
+                    id="loginEmail"
+                    type="email"
+                    placeholder="you@example.com"
+                    required
+                >
+
+            </div>
+
+            <div class="input-group">
+
+                <label>PASSWORD</label>
+
+                <div class="input-wrapper">
+
+                    <input
+                        id="loginPassword"
+                        type="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="password-toggle"
+                        onclick="togglePassword('loginPassword',this)"
+                    >
+                        ◉
+                    </button>
+
+                </div>
+
+            </div>
+
+            <button class="auth-button">
+                Sign In →
+            </button>
+
+        </form>
+
+        <!-- REGISTER -->
+
+        <form
+            class="auth-form"
+            id="registerForm"
+            onsubmit="registerAccount(event)"
+        >
+
+            <div class="input-group">
+
+                <label>FULL NAME</label>
+
+                <input
+                    id="registerName"
+                    placeholder="Your full name"
+                    required
+                >
+
+            </div>
+
+            <div class="input-group">
+
+                <label>EMAIL ADDRESS</label>
+
+                <input
+                    id="registerEmail"
+                    type="email"
+                    placeholder="you@example.com"
+                    required
+                >
+
+            </div>
+
+            <div class="input-group">
+
+                <label>ACCOUNT TYPE</label>
+
+                <select id="registerRole">
+
+                    <option value="attendee">
+                        Attendee — I want to attend events
+                    </option>
+
+                    <option value="host">
+                        Host — I want to create events
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="input-group">
+
+                <label>PASSWORD</label>
+
+                <input
+                    id="registerPassword"
+                    type="password"
+                    minlength="6"
+                    placeholder="At least 6 characters"
+                    required
+                >
+
+            </div>
+
+            <button class="auth-button">
+                Create Account →
+            </button>
+
+        </form>
+
+        <div class="demo-box">
+
+            <strong>Demo accounts</strong><br>
+
+            Host:
+            host@evently.com / 123456<br>
+
+            Attendee:
+            user@evently.com / 123456
+
+        </div>
+
     </div>
-
-    <div class="stats">
-
-        <div class="stat">
-            <div class="stat-top">
-                <small>EVENTS ATTENDED</small>
-                <div class="stat-icon">🎟</div>
-            </div>
-            <h3 id="attendedCount">12</h3>
-        </div>
-
-        <div class="stat">
-            <div class="stat-top">
-                <small>UPCOMING</small>
-                <div class="stat-icon">◷</div>
-            </div>
-            <h3 id="upcomingCount">4</h3>
-        </div>
-
-        <div class="stat">
-            <div class="stat-top">
-                <small>HOSTED EVENTS</small>
-                <div class="stat-icon">✦</div>
-            </div>
-            <h3 id="hostedCount">8</h3>
-        </div>
-
-        <div class="stat">
-            <div class="stat-top">
-                <small>PEOPLE REACHED</small>
-                <div class="stat-icon">♧</div>
-            </div>
-            <h3>2.8K</h3>
-        </div>
-
-    </div>
-
-    <div class="section-head">
-        <h2>Upcoming Events</h2>
-        <a onclick="showPage('discover',document.querySelectorAll('.nav button')[1])">
-            View all
-        </a>
-    </div>
-
-    <div class="events-grid" id="homeEvents"></div>
 
 </section>
 
-<!-- DISCOVER -->
 
-<section class="page" id="discover">
+<!-- =========================
+     APPLICATION
+========================= -->
 
-    <div class="welcome">
+<div class="app hidden" id="app">
 
-        <div>
-            <h1>Discover Events</h1>
-            <p>Find something exciting happening near you.</p>
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo">
+
+            <div class="logo-icon">✦</div>
+
+            <span class="gradient-text">
+                evently
+            </span>
+
         </div>
 
-        <button class="primary-btn" onclick="openCreateModal()">
-            + Create Event
-        </button>
 
-    </div>
-
-    <div class="filters">
-
-        <button class="filter active" onclick="filterCategory('All',this)">All</button>
-        <button class="filter" onclick="filterCategory('Technology',this)">Technology</button>
-        <button class="filter" onclick="filterCategory('Music',this)">Music</button>
-        <button class="filter" onclick="filterCategory('Business',this)">Business</button>
-        <button class="filter" onclick="filterCategory('Education',this)">Education</button>
-        <button class="filter" onclick="filterCategory('Sports',this)">Sports</button>
-
-    </div>
-
-    <div class="events-grid" id="discoverEvents"></div>
-
-</section>
-
-<!-- TICKETS -->
-
-<section class="page" id="tickets">
-
-    <div class="welcome">
-
-        <div>
-            <h1>My Tickets</h1>
-            <p>All your event registrations in one place.</p>
+        <div class="menu-label">
+            MAIN MENU
         </div>
 
-    </div>
 
-    <div id="ticketContainer"></div>
+        <nav class="nav">
 
-</section>
+            <button
+                class="active"
+                onclick="showPage('home',this)"
+            >
+                <span class="nav-icon">⌂</span>
+                Overview
+            </button>
 
-<!-- SAVED -->
+            <button
+                onclick="showPage('discover',this)"
+            >
+                <span class="nav-icon">◉</span>
+                Discover Events
+            </button>
 
-<section class="page" id="saved">
+            <button
+                onclick="showPage('tickets',this)"
+            >
+                <span class="nav-icon">🎟</span>
+                My Tickets
+            </button>
 
-    <div class="welcome">
+            <button
+                onclick="showPage('saved',this)"
+            >
+                <span class="nav-icon">♡</span>
+                Saved Events
+            </button>
 
-        <div>
-            <h1>Saved Events</h1>
-            <p>Events you've bookmarked for later.</p>
+        </nav>
+
+
+        <div
+            class="menu-label"
+            id="hostMenuLabel"
+        >
+            HOSTING
         </div>
 
-    </div>
 
-    <div class="events-grid" id="savedEvents"></div>
+        <nav
+            class="nav"
+            id="hostNav"
+        >
 
-</section>
+            <button
+                onclick="showPage('dashboard',this)"
+            >
+                <span class="nav-icon">▥</span>
+                Host Dashboard
+            </button>
 
-<!-- HOST DASHBOARD -->
+            <button
+                onclick="openCreateModal()"
+            >
+                <span class="nav-icon">＋</span>
+                Create Event
+            </button>
 
-<section class="page" id="dashboard">
+            <button
+                onclick="showPage('attendees',this)"
+            >
+                <span class="nav-icon">♙</span>
+                Attendees
+            </button>
 
-    <div class="welcome">
+        </nav>
 
-        <div>
-            <h1>Host Dashboard</h1>
-            <p>Manage your events and understand your audience.</p>
-        </div>
 
-        <button class="primary-btn" onclick="openCreateModal()">
-            + New Event
-        </button>
+        <div class="sidebar-user">
 
-    </div>
+            <div class="user-mini">
 
-    <div class="stats">
-
-        <div class="stat">
-            <div class="stat-top">
-                <small>TOTAL EVENTS</small>
-                <div class="stat-icon">✦</div>
-            </div>
-            <h3 id="dashEvents">8</h3>
-        </div>
-
-        <div class="stat">
-            <div class="stat-top">
-                <small>TOTAL REGISTRATIONS</small>
-                <div class="stat-icon">♙</div>
-            </div>
-            <h3>1,284</h3>
-        </div>
-
-        <div class="stat">
-            <div class="stat-top">
-                <small>REVENUE</small>
-                <div class="stat-icon">₦</div>
-            </div>
-            <h3>₦842K</h3>
-        </div>
-
-        <div class="stat">
-            <div class="stat-top">
-                <small>AVG. RATING</small>
-                <div class="stat-icon">★</div>
-            </div>
-            <h3>4.9</h3>
-        </div>
-
-    </div>
-
-    <div class="dashboard-grid">
-
-        <div class="panel">
-
-            <h3>Registration Overview</h3>
-
-            <div class="chart">
-
-                <div class="bar-wrap">
-                    <div class="bar" style="height:35%"></div>
-                    <span class="bar-label">Mon</span>
+                <div
+                    class="avatar"
+                    id="sidebarAvatar"
+                >
+                    U
                 </div>
 
-                <div class="bar-wrap">
-                    <div class="bar" style="height:55%"></div>
-                    <span class="bar-label">Tue</span>
+                <div class="user-info">
+
+                    <strong id="sidebarName">
+                        User
+                    </strong>
+
+                    <small id="sidebarRole">
+                        Attendee
+                    </small>
+
                 </div>
 
-                <div class="bar-wrap">
-                    <div class="bar" style="height:45%"></div>
-                    <span class="bar-label">Wed</span>
-                </div>
-
-                <div class="bar-wrap">
-                    <div class="bar" style="height:75%"></div>
-                    <span class="bar-label">Thu</span>
-                </div>
-
-                <div class="bar-wrap">
-                    <div class="bar" style="height:65%"></div>
-                    <span class="bar-label">Fri</span>
-                </div>
-
-                <div class="bar-wrap">
-                    <div class="bar" style="height:90%"></div>
-                    <span class="bar-label">Sat</span>
-                </div>
-
-                <div class="bar-wrap">
-                    <div class="bar" style="height:70%"></div>
-                    <span class="bar-label">Sun</span>
-                </div>
+                <button
+                    class="logout-mini"
+                    onclick="logout()"
+                    title="Logout"
+                >
+                    ↪
+                </button>
 
             </div>
 
         </div>
 
-        <div class="panel">
+    </aside>
 
-            <h3>Recent Activity</h3>
 
-            <div class="activity">
+    <!-- MAIN -->
 
-                <div class="activity-item">
-                    <div class="activity-icon">🎟</div>
-                    <div class="activity-text">
-                        <strong>New registration</strong>
-                        <span>David registered for Tech Summit</span>
+    <main class="main">
+
+        <header class="topbar">
+
+            <button
+                class="icon-btn mobile-menu"
+                onclick="toggleSidebar()"
+            >
+                ☰
+            </button>
+
+            <div class="search">
+
+                <span class="search-icon">
+                    ⌕
+                </span>
+
+                <input
+                    id="searchInput"
+                    placeholder="Search events..."
+                    oninput="searchEvents()"
+                >
+
+            </div>
+
+
+            <div class="top-actions">
+
+                <button
+                    class="icon-btn"
+                    onclick="showToast('No new notifications')"
+                >
+                    ♢
+                </button>
+
+                <button
+                    class="icon-btn"
+                    onclick="showToast('Settings coming soon')"
+                >
+                    ⚙
+                </button>
+
+                <div
+                    class="avatar"
+                    id="topAvatar"
+                >
+                    U
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <div class="content">
+
+            <!-- HOME -->
+
+            <section
+                class="page active"
+                id="home"
+            >
+
+                <div class="welcome">
+
+                    <div>
+
+                        <h1 id="welcomeText">
+                            Good morning 👋
+                        </h1>
+
+                        <p>
+                            Discover amazing events or create
+                            experiences people will remember.
+                        </p>
+
                     </div>
+
+                    <button
+                        class="primary-btn host-only"
+                        onclick="openCreateModal()"
+                    >
+                        + Create Event
+                    </button>
+
                 </div>
 
-                <div class="activity-item">
-                    <div class="activity-icon">💰</div>
-                    <div class="activity-text">
-                        <strong>Payment received</strong>
-                        <span>₦25,000 ticket purchase</span>
+
+                <div class="hero">
+
+                    <div class="hero-content">
+
+                        <small>
+                            YOUR NEXT EXPERIENCE STARTS HERE
+                        </small>
+
+                        <h2>
+                            Discover events.<br>
+                            Create memories.
+                        </h2>
+
+                        <p>
+                            Find conferences, concerts, workshops,
+                            meetups and experiences happening around you.
+                        </p>
+
+                        <button
+                            class="hero-btn"
+                            onclick="goDiscover()"
+                        >
+                            Explore Events →
+                        </button>
+
                     </div>
+
                 </div>
 
-                <div class="activity-item">
-                    <div class="activity-icon">★</div>
-                    <div class="activity-text">
-                        <strong>New review</strong>
-                        <span>Someone rated your event 5 stars</span>
+
+                <div class="stats">
+
+                    <div class="stat">
+
+                        <div class="stat-top">
+
+                            <small>
+                                EVENTS ATTENDED
+                            </small>
+
+                            <div class="stat-icon">
+                                🎟
+                            </div>
+
+                        </div>
+
+                        <h3 id="attendedCount">
+                            0
+                        </h3>
+
                     </div>
+
+
+                    <div class="stat">
+
+                        <div class="stat-top">
+
+                            <small>
+                                UPCOMING
+                            </small>
+
+                            <div class="stat-icon">
+                                ◷
+                            </div>
+
+                        </div>
+
+                        <h3 id="upcomingCount">
+                            0
+                        </h3>
+
+                    </div>
+
+
+                    <div
+                        class="stat host-stat"
+                    >
+
+                        <div class="stat-top">
+
+                            <small>
+                                HOSTED EVENTS
+                            </small>
+
+                            <div class="stat-icon">
+                                ✦
+                            </div>
+
+                        </div>
+
+                        <h3 id="hostedCount">
+                            0
+                        </h3>
+
+                    </div>
+
+
+                    <div
+                        class="stat host-stat"
+                    >
+
+                        <div class="stat-top">
+
+                            <small>
+                                PEOPLE REACHED
+                            </small>
+
+                            <div class="stat-icon">
+                                ♧
+                            </div>
+
+                        </div>
+
+                        <h3>
+                            2.8K
+                        </h3>
+
+                    </div>
+
                 </div>
 
-            </div>
+
+                <div class="section-head">
+
+                    <h2>
+                        Upcoming Events
+                    </h2>
+
+                    <a onclick="goDiscover()">
+                        View all
+                    </a>
+
+                </div>
+
+
+                <div
+                    class="events-grid"
+                    id="homeEvents"
+                ></div>
+
+            </section>
+
+
+            <!-- DISCOVER -->
+
+            <section
+                class="page"
+                id="discover"
+            >
+
+                <div class="welcome">
+
+                    <div>
+
+                        <h1>
+                            Discover Events
+                        </h1>
+
+                        <p>
+                            Find something exciting happening near you.
+                        </p>
+
+                    </div>
+
+                    <button
+                        class="primary-btn host-only"
+                        onclick="openCreateModal()"
+                    >
+                        + Create Event
+                    </button>
+
+                </div>
+
+
+                <div class="filters">
+
+                    <button
+                        class="filter active"
+                        onclick="filterCategory('All',this)"
+                    >
+                        All
+                    </button>
+
+                    <button
+                        class="filter"
+                        onclick="filterCategory('Technology',this)"
+                    >
+                        Technology
+                    </button>
+
+                    <button
+                        class="filter"
+                        onclick="filterCategory('Music',this)"
+                    >
+                        Music
+                    </button>
+
+                    <button
+                        class="filter"
+                        onclick="filterCategory('Business',this)"
+                    >
+                        Business
+                    </button>
+
+                    <button
+                        class="filter"
+                        onclick="filterCategory('Education',this)"
+                    >
+                        Education
+                    </button>
+
+                    <button
+                        class="filter"
+                        onclick="filterCategory('Sports',this)"
+                    >
+                        Sports
+                    </button>
+
+                </div>
+
+
+                <div
+                    class="events-grid"
+                    id="discoverEvents"
+                ></div>
+
+            </section>
+
+
+            <!-- TICKETS -->
+
+            <section
+                class="page"
+                id="tickets"
+            >
+
+                <div class="welcome">
+
+                    <div>
+
+                        <h1>
+                            My Tickets
+                        </h1>
+
+                        <p>
+                            All your event registrations in one place.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div id="ticketContainer"></div>
+
+            </section>
+
+
+            <!-- SAVED -->
+
+            <section
+                class="page"
+                id="saved"
+            >
+
+                <div class="welcome">
+
+                    <div>
+
+                        <h1>
+                            Saved Events
+                        </h1>
+
+                        <p>
+                            Events you've bookmarked for later.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="events-grid"
+                    id="savedEvents"
+                ></div>
+
+            </section>
+
+
+            <!-- HOST DASHBOARD -->
+
+            <section
+                class="page"
+                id="dashboard"
+            >
+
+                <div class="welcome">
+
+                    <div>
+
+                        <h1>
+                            Host Dashboard
+                        </h1>
+
+                        <p>
+                            Manage your events and understand your audience.
+                        </p>
+
+                    </div>
+
+                    <button
+                        class="primary-btn"
+                        onclick="openCreateModal()"
+                    >
+                        + New Event
+                    </button>
+
+                </div>
+
+
+                <div class="stats">
+
+                    <div class="stat">
+
+                        <div class="stat-top">
+                            <small>
+                                TOTAL EVENTS
+                            </small>
+
+                            <div class="stat-icon">
+                                ✦
+                            </div>
+                        </div>
+
+                        <h3 id="dashEvents">
+                            0
+                        </h3>
+
+                    </div>
+
+
+                    <div class="stat">
+
+                        <div class="stat-top">
+                            <small>
+                                REGISTRATIONS
+                            </small>
+
+                            <div class="stat-icon">
+                                ♙
+                            </div>
+                        </div>
+
+                        <h3 id="dashRegistrations">
+                            0
+                        </h3>
+
+                    </div>
+
+
+                    <div class="stat">
+
+                        <div class="stat-top">
+                            <small>
+                                REVENUE
+                            </small>
+
+                            <div class="stat-icon">
+                                ₦
+                            </div>
+                        </div>
+
+                        <h3>
+                            ₦842K
+                        </h3>
+
+                    </div>
+
+
+                    <div class="stat">
+
+                        <div class="stat-top">
+                            <small>
+                                AVG. RATING
+                            </small>
+
+                            <div class="stat-icon">
+                                ★
+                            </div>
+                        </div>
+
+                        <h3>
+                            4.9
+                        </h3>
+
+                    </div>
+
+                </div>
+
+
+                <div class="dashboard-grid">
+
+                    <div class="panel">
+
+                        <h3>
+                            Registration Overview
+                        </h3>
+
+                        <div class="chart">
+
+                            <div class="bar-wrap">
+                                <div class="bar" style="height:35%"></div>
+                                <span class="bar-label">Mon</span>
+                            </div>
+
+                            <div class="bar-wrap">
+                                <div class="bar" style="height:55%"></div>
+                                <span class="bar-label">Tue</span>
+                            </div>
+
+                            <div class="bar-wrap">
+                                <div class="bar" style="height:45%"></div>
+                                <span class="bar-label">Wed</span>
+                            </div>
+
+                            <div class="bar-wrap">
+                                <div class="bar" style="height:75%"></div>
+                                <span class="bar-label">Thu</span>
+                            </div>
+
+                            <div class="bar-wrap">
+                                <div class="bar" style="height:65%"></div>
+                                <span class="bar-label">Fri</span>
+                            </div>
+
+                            <div class="bar-wrap">
+                                <div class="bar" style="height:90%"></div>
+                                <span class="bar-label">Sat</span>
+                            </div>
+
+                            <div class="bar-wrap">
+                                <div class="bar" style="height:70%"></div>
+                                <span class="bar-label">Sun</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="panel">
+
+                        <h3>
+                            Recent Activity
+                        </h3>
+
+                        <div class="activity">
+
+                            <div class="activity-item">
+
+                                <div class="activity-icon">
+                                    🎟
+                                </div>
+
+                                <div class="activity-text">
+
+                                    <strong>
+                                        New registration
+                                    </strong>
+
+                                    <span>
+                                        David registered for Tech Summit
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="activity-item">
+
+                                <div class="activity-icon">
+                                    💰
+                                </div>
+
+                                <div class="activity-text">
+
+                                    <strong>
+                                        Payment received
+                                    </strong>
+
+                                    <span>
+                                        ₦25,000 ticket purchase
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="activity-item">
+
+                                <div class="activity-icon">
+                                    ★
+                                </div>
+
+                                <div class="activity-text">
+
+                                    <strong>
+                                        New review
+                                    </strong>
+
+                                    <span>
+                                        Someone rated your event 5 stars
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ATTENDEES -->
+
+            <section
+                class="page"
+                id="attendees"
+            >
+
+                <div class="welcome">
+
+                    <div>
+
+                        <h1>
+                            Attendees
+                        </h1>
+
+                        <p>
+                            Manage people registered for your events.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <h3>
+                        Recent Registrations
+                    </h3>
+
+                    <div class="table-wrap">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+                                    <th>Attendee</th>
+                                    <th>Event</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="attendeeTable">
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
 
         </div>
 
-    </div>
-
-</section>
-
-<!-- ATTENDEES -->
-
-<section class="page" id="attendees">
-
-    <div class="welcome">
-
-        <div>
-            <h1>Attendees</h1>
-            <p>Manage people registered for your events.</p>
-        </div>
-
-    </div>
-
-    <div class="panel">
-
-        <h3>Recent Registrations</h3>
-
-        <div class="table-wrap">
-
-            <table>
-
-                <thead>
-                    <tr>
-                        <th>Attendee</th>
-                        <th>Event</th>
-                        <th>Date</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-
-                    <tr>
-                        <td>David Okoro</td>
-                        <td>Future Tech Summit</td>
-                        <td>Aug 24</td>
-                        <td><span class="status confirmed">Confirmed</span></td>
-                    </tr>
-
-                    <tr>
-                        <td>Sarah Johnson</td>
-                        <td>Future Tech Summit</td>
-                        <td>Aug 24</td>
-                        <td><span class="status confirmed">Confirmed</span></td>
-                    </tr>
-
-                    <tr>
-                        <td>Michael James</td>
-                        <td>Creative Business Meetup</td>
-                        <td>Aug 29</td>
-                        <td><span class="status pending">Pending</span></td>
-                    </tr>
-
-                    <tr>
-                        <td>Amaka Peter</td>
-                        <td>Design Masterclass</td>
-                        <td>Sep 02</td>
-                        <td><span class="status confirmed">Confirmed</span></td>
-                    </tr>
-
-                </tbody>
-
-            </table>
-
-        </div>
-
-    </div>
-
-</section>
+    </main>
 
 </div>
 
-</main>
 
-</div>
+<!-- =========================
+     CREATE EVENT MODAL
+========================= -->
 
-<!-- CREATE EVENT MODAL -->
-
-<div class="modal" id="createModal">
+<div
+    class="modal"
+    id="createModal"
+>
 
     <div class="modal-box">
 
         <div class="modal-head">
 
-            <h2>Create New Event</h2>
+            <h2>
+                Create New Event
+            </h2>
 
-            <button class="close" onclick="closeModal()">×</button>
+            <button
+                class="close"
+                onclick="closeModal()"
+            >
+                ×
+            </button>
 
         </div>
+
 
         <div class="form-row">
 
             <div class="form-group">
-                <label>EVENT NAME</label>
-                <input id="eventName" placeholder="e.g. Tech Conference 2026">
+
+                <label>
+                    EVENT NAME
+                </label>
+
+                <input
+                    id="eventName"
+                    placeholder="e.g. Tech Conference 2026"
+                >
+
             </div>
 
+
             <div class="form-group">
-                <label>CATEGORY</label>
+
+                <label>
+                    CATEGORY
+                </label>
 
                 <select id="eventCategory">
 
-                    <option>Technology</option>
-                    <option>Music</option>
-                    <option>Business</option>
-                    <option>Education</option>
-                    <option>Sports</option>
+                    <option>
+                        Technology
+                    </option>
+
+                    <option>
+                        Music
+                    </option>
+
+                    <option>
+                        Business
+                    </option>
+
+                    <option>
+                        Education
+                    </option>
+
+                    <option>
+                        Sports
+                    </option>
 
                 </select>
 
@@ -1532,23 +2331,44 @@ th{
 
         </div>
 
+
         <div class="form-row">
 
             <div class="form-group">
-                <label>DATE</label>
-                <input type="date" id="eventDate">
+
+                <label>
+                    DATE
+                </label>
+
+                <input
+                    type="date"
+                    id="eventDate"
+                >
+
             </div>
 
+
             <div class="form-group">
-                <label>TIME</label>
-                <input type="time" id="eventTime">
+
+                <label>
+                    TIME
+                </label>
+
+                <input
+                    type="time"
+                    id="eventTime"
+                >
+
             </div>
 
         </div>
 
+
         <div class="form-group">
 
-            <label>LOCATION</label>
+            <label>
+                LOCATION
+            </label>
 
             <input
                 id="eventLocation"
@@ -1557,11 +2377,14 @@ th{
 
         </div>
 
+
         <div class="form-row">
 
             <div class="form-group">
 
-                <label>TICKET PRICE</label>
+                <label>
+                    TICKET PRICE
+                </label>
 
                 <input
                     id="eventPrice"
@@ -1571,9 +2394,12 @@ th{
 
             </div>
 
+
             <div class="form-group">
 
-                <label>CAPACITY</label>
+                <label>
+                    CAPACITY
+                </label>
 
                 <input
                     id="eventCapacity"
@@ -1585,9 +2411,12 @@ th{
 
         </div>
 
+
         <div class="form-group">
 
-            <label>EVENT DESCRIPTION</label>
+            <label>
+                EVENT DESCRIPTION
+            </label>
 
             <textarea
                 id="eventDescription"
@@ -1596,7 +2425,12 @@ th{
 
         </div>
 
-        <button class="primary-btn" style="width:100%" onclick="createEvent()">
+
+        <button
+            class="primary-btn"
+            style="width:100%"
+            onclick="createEvent()"
+        >
             Publish Event
         </button>
 
@@ -1604,19 +2438,33 @@ th{
 
 </div>
 
-<!-- REGISTRATION MODAL -->
 
-<div class="modal" id="registerModal">
+<!-- =========================
+     REGISTRATION MODAL
+========================= -->
+
+<div
+    class="modal"
+    id="registerModal"
+>
 
     <div class="modal-box">
 
         <div class="modal-head">
 
-            <h2>Complete Registration</h2>
+            <h2>
+                Complete Registration
+            </h2>
 
-            <button class="close" onclick="closeRegister()">×</button>
+            <button
+                class="close"
+                onclick="closeRegister()"
+            >
+                ×
+            </button>
 
         </div>
+
 
         <div id="registerContent"></div>
 
@@ -1624,171 +2472,618 @@ th{
 
 </div>
 
+
 <!-- TOAST -->
 
-<div class="toast" id="toast">
+<div
+    class="toast"
+    id="toast"
+>
 
-    <span class="toast-icon">✓</span>
+    <span class="toast-icon">
+        ✓
+    </span>
 
     <span id="toastText">
-        Done successfully
+        Done
     </span>
 
 </div>
 
+
 <script>
 
-/* =========================
-   EVENT DATA
-========================= */
+/* =====================================================
+   USER SYSTEM
+===================================================== */
 
-let events = JSON.parse(localStorage.getItem("eventlyEvents")) || [
-
+const defaultUsers = [
     {
-        id:1,
-        title:"Future Tech Summit 2026",
-        category:"Technology",
-        date:"Aug 24, 2026",
-        time:"10:00 AM",
-        location:"Lagos, Nigeria",
-        price:"₦25,000",
-        emoji:"🚀",
-        color:"blue",
-        attendees:482,
-        description:"Explore the technologies shaping the future of Africa."
+        name:"Evently Host",
+        email:"host@evently.com",
+        password:"123456",
+        role:"host"
     },
-
     {
-        id:2,
-        title:"Creative Business Meetup",
-        category:"Business",
-        date:"Aug 29, 2026",
-        time:"2:00 PM",
-        location:"Port Harcourt",
-        price:"Free",
-        emoji:"💼",
-        color:"purple",
-        attendees:214,
-        description:"Connect with entrepreneurs, founders and creative professionals."
-    },
-
-    {
-        id:3,
-        title:"Design Masterclass",
-        category:"Education",
-        date:"Sep 02, 2026",
-        time:"11:00 AM",
-        location:"Abuja, Nigeria",
-        price:"₦15,000",
-        emoji:"🎨",
-        color:"cyan",
-        attendees:128,
-        description:"Learn practical design principles from experienced designers."
-    },
-
-    {
-        id:4,
-        title:"Afrobeat Night Live",
-        category:"Music",
-        date:"Sep 06, 2026",
-        time:"7:00 PM",
-        location:"Lagos, Nigeria",
-        price:"₦20,000",
-        emoji:"🎵",
-        color:"pink",
-        attendees:850,
-        description:"A night of incredible Afrobeat performances."
-    },
-
-    {
-        id:5,
-        title:"Startup Founders Conference",
-        category:"Business",
-        date:"Sep 12, 2026",
-        time:"9:00 AM",
-        location:"Lagos, Nigeria",
-        price:"₦30,000",
-        emoji:"💡",
-        color:"purple",
-        attendees:356,
-        description:"Meet founders and investors building the next generation of companies."
-    },
-
-    {
-        id:6,
-        title:"Future Football Cup",
-        category:"Sports",
-        date:"Sep 18, 2026",
-        time:"4:00 PM",
-        location:"Warri, Nigeria",
-        price:"₦5,000",
-        emoji:"⚽",
-        color:"green",
-        attendees:620,
-        description:"An exciting community football tournament."
+        name:"Evently User",
+        email:"user@evently.com",
+        password:"123456",
+        role:"attendee"
     }
-
 ];
 
-let saved = JSON.parse(localStorage.getItem("eventlySaved")) || [];
+let users =
+    JSON.parse(localStorage.getItem("eventlyUsers"))
+    || defaultUsers;
+
+if(!localStorage.getItem("eventlyUsers")){
+    localStorage.setItem(
+        "eventlyUsers",
+        JSON.stringify(users)
+    );
+}
+
+let currentUser =
+    JSON.parse(localStorage.getItem("eventlyCurrentUser"))
+    || null;
+
+
+/* =====================================================
+   AUTH
+===================================================== */
+
+function switchAuth(type){
+
+    const loginForm =
+        document.getElementById("loginForm");
+
+    const registerForm =
+        document.getElementById("registerForm");
+
+    const loginTab =
+        document.getElementById("loginTab");
+
+    const registerTab =
+        document.getElementById("registerTab");
+
+    const title =
+        document.getElementById("authTitle");
+
+    const subtitle =
+        document.getElementById("authSubtitle");
+
+    clearAuthError();
+
+    if(type === "login"){
+
+        loginForm.classList.add("active");
+        registerForm.classList.remove("active");
+
+        loginTab.classList.add("active");
+        registerTab.classList.remove("active");
+
+        title.textContent = "Welcome back";
+
+        subtitle.textContent =
+            "Sign in to manage your events and discover new experiences.";
+
+    }else{
+
+        loginForm.classList.remove("active");
+        registerForm.classList.add("active");
+
+        loginTab.classList.remove("active");
+        registerTab.classList.add("active");
+
+        title.textContent = "Create your account";
+
+        subtitle.textContent =
+            "Join Evently and start discovering unforgettable experiences.";
+
+    }
+
+}
+
+
+function showAuthError(message){
+
+    const error =
+        document.getElementById("authError");
+
+    error.textContent = message;
+    error.style.display = "block";
+
+}
+
+
+function clearAuthError(){
+
+    const error =
+        document.getElementById("authError");
+
+    error.textContent = "";
+    error.style.display = "none";
+
+}
+
+
+function login(event){
+
+    event.preventDefault();
+
+    const email =
+        document.getElementById("loginEmail")
+        .value
+        .trim()
+        .toLowerCase();
+
+    const password =
+        document.getElementById("loginPassword")
+        .value;
+
+
+    const user =
+        users.find(
+            u =>
+                u.email.toLowerCase() === email &&
+                u.password === password
+        );
+
+
+    if(!user){
+
+        showAuthError(
+            "Incorrect email or password. Please try again."
+        );
+
+        return;
+
+    }
+
+
+    currentUser = {
+        name:user.name,
+        email:user.email,
+        role:user.role
+    };
+
+
+    localStorage.setItem(
+        "eventlyCurrentUser",
+        JSON.stringify(currentUser)
+    );
+
+
+    showApplication();
+
+}
+
+
+function registerAccount(event){
+
+    event.preventDefault();
+
+    const name =
+        document.getElementById("registerName")
+        .value
+        .trim();
+
+    const email =
+        document.getElementById("registerEmail")
+        .value
+        .trim()
+        .toLowerCase();
+
+    const role =
+        document.getElementById("registerRole")
+        .value;
+
+    const password =
+        document.getElementById("registerPassword")
+        .value;
+
+
+    if(users.some(u => u.email.toLowerCase() === email)){
+
+        showAuthError(
+            "An account with this email already exists."
+        );
+
+        return;
+
+    }
+
+
+    const newUser = {
+        name,
+        email,
+        password,
+        role
+    };
+
+
+    users.push(newUser);
+
+
+    localStorage.setItem(
+        "eventlyUsers",
+        JSON.stringify(users)
+    );
+
+
+    currentUser = {
+        name,
+        email,
+        role
+    };
+
+
+    localStorage.setItem(
+        "eventlyCurrentUser",
+        JSON.stringify(currentUser)
+    );
+
+
+    showApplication();
+
+    showToast(
+        "🎉 Account created successfully!"
+    );
+
+}
+
+
+function logout(){
+
+    localStorage.removeItem(
+        "eventlyCurrentUser"
+    );
+
+    currentUser = null;
+
+    document
+        .getElementById("app")
+        .classList.add("hidden");
+
+    document
+        .getElementById("authScreen")
+        .classList.remove("hidden");
+
+    document
+        .getElementById("loginForm")
+        .reset();
+
+    switchAuth("login");
+
+    showToast("You have been logged out");
+
+}
+
+
+function togglePassword(id,button){
+
+    const input =
+        document.getElementById(id);
+
+    if(input.type === "password"){
+
+        input.type = "text";
+        button.textContent = "◌";
+
+    }else{
+
+        input.type = "password";
+        button.textContent = "◉";
+
+    }
+
+}
+
+
+/* =====================================================
+   SHOW APPLICATION
+===================================================== */
+
+function showApplication(){
+
+    document
+        .getElementById("authScreen")
+        .classList.add("hidden");
+
+    document
+        .getElementById("app")
+        .classList.remove("hidden");
+
+
+    updateUserInterface();
+
+    renderEvents();
+
+    renderTickets();
+
+    renderAttendees();
+
+    updateDashboard();
+
+}
+
+
+function updateUserInterface(){
+
+    if(!currentUser) return;
+
+
+    const initials =
+        currentUser.name
+        .split(" ")
+        .map(word => word[0])
+        .join("")
+        .substring(0,2)
+        .toUpperCase();
+
+
+    document.getElementById("sidebarAvatar")
+        .textContent = initials;
+
+    document.getElementById("topAvatar")
+        .textContent = initials;
+
+    document.getElementById("sidebarName")
+        .textContent = currentUser.name;
+
+    document.getElementById("sidebarRole")
+        .textContent =
+        currentUser.role === "host"
+        ? "Event Organizer"
+        : "Attendee";
+
+
+    document.getElementById("welcomeText")
+        .textContent =
+        `Good morning, ${currentUser.name.split(" ")[0]} 👋`;
+
+
+    const hostElements =
+        document.querySelectorAll(".host-only");
+
+    const hostNav =
+        document.getElementById("hostNav");
+
+    const hostLabel =
+        document.getElementById("hostMenuLabel");
+
+
+    if(currentUser.role === "host"){
+
+        hostElements.forEach(
+            el => el.classList.remove("hidden")
+        );
+
+        hostNav.classList.remove("hidden");
+        hostLabel.classList.remove("hidden");
+
+        document
+            .querySelectorAll(".host-stat")
+            .forEach(el => el.classList.remove("hidden"));
+
+    }else{
+
+        hostElements.forEach(
+            el => el.classList.add("hidden")
+        );
+
+        hostNav.classList.add("hidden");
+        hostLabel.classList.add("hidden");
+
+        document
+            .querySelectorAll(".host-stat")
+            .forEach(el => el.classList.add("hidden"));
+
+    }
+
+}
+
+
+/* =====================================================
+   EVENT DATA
+===================================================== */
+
+let events =
+    JSON.parse(localStorage.getItem("eventlyEvents"))
+    || [
+
+        {
+            id:1,
+            title:"Future Tech Summit 2026",
+            category:"Technology",
+            date:"Aug 24, 2026",
+            time:"10:00 AM",
+            location:"Lagos, Nigeria",
+            price:"₦25,000",
+            emoji:"🚀",
+            color:"blue",
+            attendees:482,
+            capacity:1000,
+            description:
+                "Explore the technologies shaping the future of Africa."
+        },
+
+        {
+            id:2,
+            title:"Creative Business Meetup",
+            category:"Business",
+            date:"Aug 29, 2026",
+            time:"2:00 PM",
+            location:"Port Harcourt",
+            price:"Free",
+            emoji:"💼",
+            color:"purple",
+            attendees:214,
+            capacity:500,
+            description:
+                "Connect with entrepreneurs, founders and creative professionals."
+        },
+
+        {
+            id:3,
+            title:"Design Masterclass",
+            category:"Education",
+            date:"Sep 02, 2026",
+            time:"11:00 AM",
+            location:"Abuja, Nigeria",
+            price:"₦15,000",
+            emoji:"🎨",
+            color:"cyan",
+            attendees:128,
+            capacity:300,
+            description:
+                "Learn practical design principles from experienced designers."
+        },
+
+        {
+            id:4,
+            title:"Afrobeat Night Live",
+            category:"Music",
+            date:"Sep 06, 2026",
+            time:"7:00 PM",
+            location:"Lagos, Nigeria",
+            price:"₦20,000",
+            emoji:"🎵",
+            color:"pink",
+            attendees:850,
+            capacity:1500,
+            description:
+                "A night of incredible Afrobeat performances."
+        },
+
+        {
+            id:5,
+            title:"Startup Founders Conference",
+            category:"Business",
+            date:"Sep 12, 2026",
+            time:"9:00 AM",
+            location:"Lagos, Nigeria",
+            price:"₦30,000",
+            emoji:"💡",
+            color:"purple",
+            attendees:356,
+            capacity:700,
+            description:
+                "Meet founders and investors building the next generation of companies."
+        },
+
+        {
+            id:6,
+            title:"Future Football Cup",
+            category:"Sports",
+            date:"Sep 18, 2026",
+            time:"4:00 PM",
+            location:"Warri, Nigeria",
+            price:"₦5,000",
+            emoji:"⚽",
+            color:"green",
+            attendees:620,
+            capacity:1000,
+            description:
+                "An exciting community football tournament."
+        }
+
+    ];
+
+
+let saved =
+    JSON.parse(localStorage.getItem("eventlySaved"))
+    || [];
 
 let registrations =
-    JSON.parse(localStorage.getItem("eventlyRegistrations")) || [];
+    JSON.parse(localStorage.getItem("eventlyRegistrations"))
+    || [];
 
 let currentCategory = "All";
 
 
-/* =========================
-   RENDER EVENTS
-========================= */
+/* =====================================================
+   EVENTS
+===================================================== */
 
 function renderEvents(){
 
-    const home = document.getElementById("homeEvents");
-    const discover = document.getElementById("discoverEvents");
+    const home =
+        document.getElementById("homeEvents");
+
+    const discover =
+        document.getElementById("discoverEvents");
+
+    if(!home || !discover) return;
+
 
     const search =
-        document.getElementById("searchInput").value.toLowerCase();
+        (
+            document.getElementById("searchInput")
+            ?.value || ""
+        ).toLowerCase();
 
-    let filtered = events.filter(event => {
 
-        const categoryMatch =
-            currentCategory === "All" ||
-            event.category === currentCategory;
+    const filtered =
+        events.filter(event => {
 
-        const searchMatch =
-            event.title.toLowerCase().includes(search) ||
-            event.category.toLowerCase().includes(search) ||
-            event.location.toLowerCase().includes(search);
+            const categoryMatch =
+                currentCategory === "All" ||
+                event.category === currentCategory;
 
-        return categoryMatch && searchMatch;
+            const searchMatch =
+                event.title.toLowerCase().includes(search) ||
+                event.category.toLowerCase().includes(search) ||
+                event.location.toLowerCase().includes(search);
 
-    });
+            return categoryMatch && searchMatch;
+
+        });
+
 
     home.innerHTML =
-        events.slice(0,3).map(createEventCard).join("");
+        events
+        .slice(0,3)
+        .map(createEventCard)
+        .join("");
+
 
     discover.innerHTML =
         filtered.length
         ? filtered.map(createEventCard).join("")
         : `
-            <div style="grid-column:1/-1;text-align:center;padding:60px;color:#64748b">
-                No events found.
+            <div class="empty">
+                <div class="empty-icon">⌕</div>
+                <h3>No events found</h3>
+                <p>Try another search or category.</p>
             </div>
         `;
 
+
     renderSaved();
+
+    updateHomeStats();
 
 }
 
 
-/* =========================
-   EVENT CARD
-========================= */
-
 function createEventCard(event){
 
-    const isSaved = saved.includes(event.id);
+    const isSaved =
+        saved.includes(event.id);
+
+    const percentage =
+        event.capacity
+        ? Math.min(
+            100,
+            Math.round(
+                event.attendees /
+                event.capacity *
+                100
+            )
+        )
+        : 0;
+
 
     return `
 
@@ -1796,7 +3091,9 @@ function createEventCard(event){
 
             <div class="event-image ${event.color}">
 
-                <span>${event.emoji}</span>
+                <span>
+                    ${event.emoji}
+                </span>
 
                 <span class="event-tag">
                     ${event.category}
@@ -1811,6 +3108,7 @@ function createEventCard(event){
 
             </div>
 
+
             <div class="event-body">
 
                 <div class="event-date">
@@ -1818,32 +3116,74 @@ function createEventCard(event){
                 </div>
 
                 <div class="event-title">
-                    ${event.title}
+                    ${escapeHTML(event.title)}
                 </div>
 
                 <div class="event-location">
-                    📍 ${event.location}
+                    📍 ${escapeHTML(event.location)}
                 </div>
+
+
+                <div
+                    style="
+                        height:3px;
+                        background:rgba(255,255,255,.05);
+                        border-radius:5px;
+                        margin-bottom:9px;
+                    "
+                >
+
+                    <div
+                        style="
+                            width:${percentage}%;
+                            height:100%;
+                            border-radius:5px;
+                            background:linear-gradient(
+                                90deg,
+                                #2563eb,
+                                #8b5cf6
+                            );
+                        "
+                    ></div>
+
+                </div>
+
 
                 <div class="event-footer">
 
                     <div class="attendees">
 
-                        <div class="mini-avatar">A</div>
-                        <div class="mini-avatar">J</div>
-                        <div class="mini-avatar">M</div>
+                        <div class="mini-avatar">
+                            A
+                        </div>
 
-                        <span style="font-size:9px;color:#64748b;margin-left:7px">
-                            +${event.attendees} attending
+                        <div class="mini-avatar">
+                            J
+                        </div>
+
+                        <div class="mini-avatar">
+                            M
+                        </div>
+
+                        <span
+                            style="
+                                font-size:8px;
+                                color:#64748b;
+                                margin-left:6px;
+                            "
+                        >
+                            ${event.attendees} attending
                         </span>
 
                     </div>
+
 
                     <div class="event-price">
                         ${event.price}
                     </div>
 
                 </div>
+
 
                 <button
                     class="register-btn"
@@ -1861,27 +3201,54 @@ function createEventCard(event){
 }
 
 
-/* =========================
+/* =====================================================
    NAVIGATION
-========================= */
+===================================================== */
 
 function showPage(page,button){
 
-    document.querySelectorAll(".page")
-        .forEach(p => p.classList.remove("active"));
+    if(
+        ["dashboard","attendees"].includes(page) &&
+        currentUser.role !== "host"
+    ){
 
-    document.getElementById(page)
+        showToast(
+            "Only hosts can access this section."
+        );
+
+        return;
+
+    }
+
+
+    document
+        .querySelectorAll(".page")
+        .forEach(p =>
+            p.classList.remove("active")
+        );
+
+
+    document
+        .getElementById(page)
         .classList.add("active");
 
-    document.querySelectorAll(".nav button")
-        .forEach(b => b.classList.remove("active"));
+
+    document
+        .querySelectorAll(".nav button")
+        .forEach(b =>
+            b.classList.remove("active")
+        );
+
 
     if(button){
         button.classList.add("active");
     }
 
-    document.getElementById("sidebar")
+
+    document
+        .getElementById("sidebar")
         .classList.remove("open");
+
 
     if(page === "tickets"){
         renderTickets();
@@ -1891,12 +3258,33 @@ function showPage(page,button){
         renderSaved();
     }
 
+    if(page === "attendees"){
+        renderAttendees();
+    }
+
+    if(page === "dashboard"){
+        updateDashboard();
+    }
+
 }
 
 
-/* =========================
-   SIDEBAR
-========================= */
+function goDiscover(){
+
+    const button =
+        document.querySelectorAll(".nav button")[1];
+
+    showPage(
+        "discover",
+        button
+    );
+
+}
+
+
+/* =====================================================
+   MOBILE SIDEBAR
+===================================================== */
 
 function toggleSidebar(){
 
@@ -1907,16 +3295,39 @@ function toggleSidebar(){
 }
 
 
-/* =========================
-   FILTER
-========================= */
+/* =====================================================
+   SEARCH & FILTER
+===================================================== */
+
+function searchEvents(){
+
+    currentCategory = "All";
+
+    document
+        .querySelectorAll(".filter")
+        .forEach(b =>
+            b.classList.remove("active")
+        );
+
+    document
+        .querySelector(".filter")
+        ?.classList.add("active");
+
+
+    renderEvents();
+
+}
+
 
 function filterCategory(category,button){
 
     currentCategory = category;
 
-    document.querySelectorAll(".filter")
-        .forEach(b => b.classList.remove("active"));
+    document
+        .querySelectorAll(".filter")
+        .forEach(b =>
+            b.classList.remove("active")
+        );
 
     button.classList.add("active");
 
@@ -1925,43 +3336,37 @@ function filterCategory(category,button){
 }
 
 
-/* =========================
-   SEARCH
-========================= */
-
-function searchEvents(){
-
-    currentCategory = "All";
-
-    renderEvents();
-
-}
-
-
-/* =========================
+/* =====================================================
    SAVED EVENTS
-========================= */
+===================================================== */
 
 function toggleSave(id){
 
     if(saved.includes(id)){
 
-        saved = saved.filter(item => item !== id);
+        saved =
+            saved.filter(item => item !== id);
 
-        showToast("Event removed from saved events");
+        showToast(
+            "Event removed from saved events"
+        );
 
     }else{
 
         saved.push(id);
 
-        showToast("Event saved successfully");
+        showToast(
+            "Event saved successfully"
+        );
 
     }
+
 
     localStorage.setItem(
         "eventlySaved",
         JSON.stringify(saved)
     );
+
 
     renderEvents();
 
@@ -1975,37 +3380,68 @@ function renderSaved(){
 
     if(!container) return;
 
+
     const savedEvents =
-        events.filter(event => saved.includes(event.id));
+        events.filter(
+            event => saved.includes(event.id)
+        );
+
 
     if(!savedEvents.length){
 
         container.innerHTML = `
-            <div style="grid-column:1/-1;text-align:center;padding:70px;color:#64748b">
-                <div style="font-size:35px;margin-bottom:15px">♡</div>
-                <h3 style="color:#cbd5e1;margin-bottom:7px">
+
+            <div class="empty">
+
+                <div class="empty-icon">
+                    ♡
+                </div>
+
+                <h3>
                     No saved events
                 </h3>
-                <p style="font-size:11px">
-                    Save events you're interested in and they'll appear here.
+
+                <p>
+                    Save events you're interested in
+                    and they'll appear here.
                 </p>
+
             </div>
+
         `;
 
         return;
+
     }
 
+
     container.innerHTML =
-        savedEvents.map(createEventCard).join("");
+        savedEvents
+        .map(createEventCard)
+        .join("");
 
 }
 
 
-/* =========================
+/* =====================================================
    CREATE EVENT
-========================= */
+===================================================== */
 
 function openCreateModal(){
+
+    if(
+        !currentUser ||
+        currentUser.role !== "host"
+    ){
+
+        showToast(
+            "Only host accounts can create events."
+        );
+
+        return;
+
+    }
+
 
     document
         .getElementById("createModal")
@@ -2026,33 +3462,56 @@ function closeModal(){
 function createEvent(){
 
     const title =
-        document.getElementById("eventName").value.trim();
+        document
+        .getElementById("eventName")
+        .value.trim();
 
     const category =
-        document.getElementById("eventCategory").value;
+        document
+        .getElementById("eventCategory")
+        .value;
 
     const dateValue =
-        document.getElementById("eventDate").value;
+        document
+        .getElementById("eventDate")
+        .value;
 
     const timeValue =
-        document.getElementById("eventTime").value;
+        document
+        .getElementById("eventTime")
+        .value;
 
     const location =
-        document.getElementById("eventLocation").value.trim();
+        document
+        .getElementById("eventLocation")
+        .value.trim();
 
     const price =
-        document.getElementById("eventPrice").value;
+        document
+        .getElementById("eventPrice")
+        .value;
 
     const capacity =
-        document.getElementById("eventCapacity").value;
+        document
+        .getElementById("eventCapacity")
+        .value;
 
     const description =
-        document.getElementById("eventDescription").value.trim();
+        document
+        .getElementById("eventDescription")
+        .value.trim();
 
 
-    if(!title || !dateValue || !timeValue || !location){
+    if(
+        !title ||
+        !dateValue ||
+        !timeValue ||
+        !location
+    ){
 
-        showToast("Please complete the required fields");
+        showToast(
+            "Please complete all required fields."
+        );
 
         return;
 
@@ -2060,7 +3519,8 @@ function createEvent(){
 
 
     const date =
-        new Date(dateValue).toLocaleDateString(
+        new Date(dateValue)
+        .toLocaleDateString(
             "en-US",
             {
                 month:"short",
@@ -2068,6 +3528,36 @@ function createEvent(){
                 year:"numeric"
             }
         );
+
+
+    let emoji = "🎉";
+    let color = "blue";
+
+
+    if(category === "Technology"){
+        emoji = "🚀";
+        color = "blue";
+    }
+
+    if(category === "Music"){
+        emoji = "🎵";
+        color = "pink";
+    }
+
+    if(category === "Business"){
+        emoji = "💼";
+        color = "purple";
+    }
+
+    if(category === "Education"){
+        emoji = "🎓";
+        color = "cyan";
+    }
+
+    if(category === "Sports"){
+        emoji = "🏆";
+        color = "green";
+    }
 
 
     const newEvent = {
@@ -2086,33 +3576,29 @@ function createEvent(){
 
         price:
             Number(price) > 0
-            ? "₦" + Number(price).toLocaleString()
+            ? "₦" +
+                Number(price)
+                .toLocaleString()
             : "Free",
 
-        emoji:
-            category === "Technology" ? "🚀" :
-            category === "Music" ? "🎵" :
-            category === "Business" ? "💼" :
-            category === "Education" ? "🎓" :
-            "🏆",
+        emoji,
 
-        color:
-            category === "Technology" ? "blue" :
-            category === "Music" ? "pink" :
-            category === "Business" ? "purple" :
-            category === "Education" ? "cyan" :
-            "green",
+        color,
 
         attendees:0,
 
-        capacity,
+        capacity:
+            Number(capacity) || 500,
 
-        description
+        description,
+
+        hostEmail:currentUser.email
 
     };
 
 
     events.unshift(newEvent);
+
 
     localStorage.setItem(
         "eventlyEvents",
@@ -2120,33 +3606,53 @@ function createEvent(){
     );
 
 
-    document.getElementById("hostedCount")
-        .textContent =
-        Number(
-            document.getElementById("hostedCount").textContent
-        ) + 1;
-
-
-    document.getElementById("dashEvents")
-        .textContent = events.length;
-
-
     closeModal();
+
+
+    document
+        .getElementById("eventName")
+        .value = "";
+
+    document
+        .getElementById("eventDate")
+        .value = "";
+
+    document
+        .getElementById("eventTime")
+        .value = "";
+
+    document
+        .getElementById("eventLocation")
+        .value = "";
+
+    document
+        .getElementById("eventPrice")
+        .value = "";
+
+    document
+        .getElementById("eventCapacity")
+        .value = "";
+
+    document
+        .getElementById("eventDescription")
+        .value = "";
+
 
     renderEvents();
 
-    showToast("🎉 Event published successfully!");
+    updateDashboard();
 
-    document
-        .querySelectorAll("#createModal input,#createModal textarea")
-        .forEach(input => input.value = "");
+
+    showToast(
+        "🎉 Event published successfully!"
+    );
 
 }
 
 
-/* =========================
+/* =====================================================
    REGISTRATION
-========================= */
+===================================================== */
 
 let selectedEvent = null;
 
@@ -2159,29 +3665,74 @@ function openRegister(id){
     if(!selectedEvent) return;
 
 
-    const container =
-        document.getElementById("registerContent");
+    const alreadyRegistered =
+        registrations.some(
+            r =>
+                r.eventId === selectedEvent.id &&
+                r.email === currentUser.email
+        );
 
 
-    container.innerHTML = `
+    if(alreadyRegistered){
 
-        <div style="
-            padding:16px;
-            border-radius:13px;
-            background:linear-gradient(135deg,#172554,#312e81);
-            margin-bottom:20px;
-        ">
+        showToast(
+            "You are already registered for this event."
+        );
 
-            <div style="font-size:30px;margin-bottom:8px">
+        return;
+
+    }
+
+
+    const content =
+        document.getElementById(
+            "registerContent"
+        );
+
+
+    content.innerHTML = `
+
+        <div
+            style="
+                padding:15px;
+                border-radius:12px;
+                background:
+                    linear-gradient(
+                        135deg,
+                        #172554,
+                        #312e81
+                    );
+                margin-bottom:18px;
+            "
+        >
+
+            <div
+                style="
+                    font-size:30px;
+                    margin-bottom:7px;
+                "
+            >
                 ${selectedEvent.emoji}
             </div>
 
-            <h3 style="font-size:17px;margin-bottom:7px">
-                ${selectedEvent.title}
+            <h3
+                style="
+                    font-size:16px;
+                    margin-bottom:6px;
+                "
+            >
+                ${escapeHTML(selectedEvent.title)}
             </h3>
 
-            <p style="color:#a5b4fc;font-size:10px">
-                ${selectedEvent.date} · ${selectedEvent.time}
+            <p
+                style="
+                    color:#a5b4fc;
+                    font-size:9px;
+                "
+            >
+                ${selectedEvent.date}
+                ·
+                ${selectedEvent.time}
             </p>
 
         </div>
@@ -2189,11 +3740,13 @@ function openRegister(id){
 
         <div class="form-group">
 
-            <label>FULL NAME</label>
+            <label>
+                FULL NAME
+            </label>
 
             <input
                 id="attendeeName"
-                placeholder="Enter your full name"
+                value="${escapeHTML(currentUser.name)}"
             >
 
         </div>
@@ -2201,12 +3754,14 @@ function openRegister(id){
 
         <div class="form-group">
 
-            <label>EMAIL ADDRESS</label>
+            <label>
+                EMAIL ADDRESS
+            </label>
 
             <input
                 id="attendeeEmail"
                 type="email"
-                placeholder="you@example.com"
+                value="${escapeHTML(currentUser.email)}"
             >
 
         </div>
@@ -2214,7 +3769,9 @@ function openRegister(id){
 
         <div class="form-group">
 
-            <label>PHONE NUMBER</label>
+            <label>
+                PHONE NUMBER
+            </label>
 
             <input
                 id="attendeePhone"
@@ -2224,21 +3781,32 @@ function openRegister(id){
         </div>
 
 
-        <div style="
-            display:flex;
-            justify-content:space-between;
-            align-items:center;
-            padding:14px;
-            border-radius:10px;
-            background:rgba(255,255,255,.04);
-            margin-bottom:15px;
-        ">
+        <div
+            style="
+                display:flex;
+                justify-content:space-between;
+                padding:13px;
+                background:rgba(255,255,255,.04);
+                border-radius:9px;
+                margin-bottom:13px;
+            "
+        >
 
-            <span style="color:#94a3b8;font-size:11px">
+            <span
+                style="
+                    color:#94a3b8;
+                    font-size:10px;
+                "
+            >
                 Ticket price
             </span>
 
-            <strong style="color:#c4b5fd">
+            <strong
+                style="
+                    color:#c4b5fd;
+                    font-size:11px;
+                "
+            >
                 ${selectedEvent.price}
             </strong>
 
@@ -2275,18 +3843,26 @@ function closeRegister(){
 function completeRegistration(){
 
     const name =
-        document.getElementById("attendeeName").value.trim();
+        document
+        .getElementById("attendeeName")
+        .value.trim();
 
     const email =
-        document.getElementById("attendeeEmail").value.trim();
+        document
+        .getElementById("attendeeEmail")
+        .value.trim();
 
     const phone =
-        document.getElementById("attendeePhone").value.trim();
+        document
+        .getElementById("attendeePhone")
+        .value.trim();
 
 
     if(!name || !email){
 
-        showToast("Please enter your name and email");
+        showToast(
+            "Please enter your name and email."
+        );
 
         return;
 
@@ -2327,6 +3903,7 @@ function completeRegistration(){
 
     registrations.push(registration);
 
+
     localStorage.setItem(
         "eventlyRegistrations",
         JSON.stringify(registrations)
@@ -2334,6 +3911,7 @@ function completeRegistration(){
 
 
     selectedEvent.attendees++;
+
 
     localStorage.setItem(
         "eventlyEvents",
@@ -2343,42 +3921,67 @@ function completeRegistration(){
 
     closeRegister();
 
+
     renderEvents();
+
+    renderTickets();
+
+    renderAttendees();
+
+    updateDashboard();
+
 
     showPage(
         "tickets",
         document.querySelectorAll(".nav button")[2]
     );
 
-    showToast("🎟 Registration successful!");
+
+    showToast(
+        "🎟 Registration successful!"
+    );
 
 }
 
 
-/* =========================
+/* =====================================================
    TICKETS
-========================= */
+===================================================== */
 
 function renderTickets(){
 
     const container =
-        document.getElementById("ticketContainer");
+        document.getElementById(
+            "ticketContainer"
+        );
+
+    if(!container) return;
 
 
-    if(!registrations.length){
+    const myTickets =
+        registrations.filter(
+            ticket =>
+                ticket.email === currentUser.email
+        );
+
+
+    if(!myTickets.length){
 
         container.innerHTML = `
 
-            <div class="panel" style="text-align:center;padding:70px">
+            <div class="panel empty">
 
-                <div style="font-size:40px;margin-bottom:15px">
+                <div class="empty-icon">
                     🎟
                 </div>
 
-                <h3>No tickets yet</h3>
+                <h3>
+                    No tickets yet
+                </h3>
 
-                <p style="color:#64748b;font-size:11px">
-                    Register for an event and your ticket will appear here.
+                <p>
+                    Register for an event and your
+                    ticket will appear here.
                 </p>
 
             </div>
@@ -2390,73 +3993,280 @@ function renderTickets(){
     }
 
 
-    container.innerHTML = registrations.map(ticket => `
+    container.innerHTML =
+        myTickets
+        .map(ticket => `
 
-        <div class="ticket" style="margin-bottom:18px">
+            <div class="ticket">
 
-            <h2>${ticket.event}</h2>
+                <h2>
+                    ${escapeHTML(ticket.event)}
+                </h2>
 
-            <p>
-                Your registration has been confirmed.
-            </p>
+                <p>
+                    Your registration has been confirmed.
+                </p>
 
 
-            <div class="ticket-info">
+                <div class="ticket-info">
 
-                <div>
-                    <span>ATTENDEE</span>
-                    <strong>${ticket.name}</strong>
+                    <div>
+
+                        <span>
+                            ATTENDEE
+                        </span>
+
+                        <strong>
+                            ${escapeHTML(ticket.name)}
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            DATE
+                        </span>
+
+                        <strong>
+                            ${ticket.date}
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            TIME
+                        </span>
+
+                        <strong>
+                            ${ticket.time}
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            LOCATION
+                        </span>
+
+                        <strong>
+                            ${escapeHTML(ticket.location)}
+                        </strong>
+
+                    </div>
+
                 </div>
 
-                <div>
-                    <span>DATE</span>
-                    <strong>${ticket.date}</strong>
-                </div>
 
-                <div>
-                    <span>TIME</span>
-                    <strong>${ticket.time}</strong>
-                </div>
+                <div class="ticket-code">
 
-                <div>
-                    <span>LOCATION</span>
-                    <strong>${ticket.location}</strong>
+                    <div>
+
+                        <span
+                            style="
+                                display:block;
+                                color:#94a3b8;
+                                font-size:8px;
+                                margin-bottom:5px;
+                            "
+                        >
+                            TICKET CODE
+                        </span>
+
+                        <strong>
+                            ${ticket.code}
+                        </strong>
+
+                    </div>
+
+                    <div class="qr"></div>
+
                 </div>
 
             </div>
 
-
-            <div class="ticket-code">
-
-                <div>
-
-                    <span style="
-                        display:block;
-                        color:#94a3b8;
-                        font-size:9px;
-                        margin-bottom:5px;
-                    ">
-                        TICKET CODE
-                    </span>
-
-                    <strong>${ticket.code}</strong>
-
-                </div>
-
-                <div class="qr"></div>
-
-            </div>
-
-        </div>
-
-    `).join("");
+        `)
+        .join("");
 
 }
 
 
-/* =========================
+/* =====================================================
+   ATTENDEE MANAGEMENT
+===================================================== */
+
+function renderAttendees(){
+
+    const table =
+        document.getElementById(
+            "attendeeTable"
+        );
+
+    if(!table) return;
+
+
+    if(!registrations.length){
+
+        table.innerHTML = `
+
+            <tr>
+
+                <td
+                    colspan="4"
+                    style="
+                        text-align:center;
+                        color:#64748b;
+                        padding:40px;
+                    "
+                >
+                    No registrations yet.
+                </td>
+
+            </tr>
+
+        `;
+
+        return;
+
+    }
+
+
+    table.innerHTML =
+        registrations
+        .slice()
+        .reverse()
+        .map(ticket => `
+
+            <tr>
+
+                <td>
+                    ${escapeHTML(ticket.name)}
+                </td>
+
+                <td>
+                    ${escapeHTML(ticket.event)}
+                </td>
+
+                <td>
+                    ${ticket.date}
+                </td>
+
+                <td>
+                    <span class="status confirmed">
+                        Confirmed
+                    </span>
+                </td>
+
+            </tr>
+
+        `)
+        .join("");
+
+}
+
+
+/* =====================================================
+   DASHBOARD
+===================================================== */
+
+function updateDashboard(){
+
+    if(!currentUser) return;
+
+
+    const myEvents =
+        events.filter(
+            event =>
+                !event.hostEmail ||
+                event.hostEmail === currentUser.email
+        );
+
+
+    const registrationsCount =
+        registrations.length;
+
+
+    const dashEvents =
+        document.getElementById("dashEvents");
+
+    const dashRegistrations =
+        document.getElementById(
+            "dashRegistrations"
+        );
+
+
+    if(dashEvents){
+
+        dashEvents.textContent =
+            currentUser.role === "host"
+            ? myEvents.length
+            : 0;
+
+    }
+
+
+    if(dashRegistrations){
+
+        dashRegistrations.textContent =
+            registrationsCount;
+
+    }
+
+}
+
+
+function updateHomeStats(){
+
+    if(!currentUser) return;
+
+
+    const myRegistrations =
+        registrations.filter(
+            r =>
+                r.email === currentUser.email
+        );
+
+
+    document.getElementById(
+        "attendedCount"
+    ).textContent =
+        myRegistrations.length;
+
+
+    document.getElementById(
+        "upcomingCount"
+    ).textContent =
+        myRegistrations.length;
+
+
+    if(currentUser.role === "host"){
+
+        const hosted =
+            events.filter(
+                event =>
+                    event.hostEmail === currentUser.email
+            );
+
+
+        document.getElementById(
+            "hostedCount"
+        ).textContent =
+            hosted.length;
+
+    }
+
+}
+
+
+/* =====================================================
    TOAST
-========================= */
+===================================================== */
 
 let toastTimer;
 
@@ -2466,55 +4276,94 @@ function showToast(message){
     const toast =
         document.getElementById("toast");
 
-    document.getElementById("toastText")
-        .textContent = message;
+    document.getElementById(
+        "toastText"
+    ).textContent = message;
+
 
     toast.classList.add("show");
 
+
     clearTimeout(toastTimer);
+
 
     toastTimer =
         setTimeout(
-            () => toast.classList.remove("show"),
+            () =>
+                toast.classList.remove("show"),
             3000
         );
 
 }
 
 
-/* =========================
-   MODAL OUTSIDE CLICK
-========================= */
+/* =====================================================
+   SECURITY / HTML ESCAPE
+===================================================== */
+
+function escapeHTML(value){
+
+    return String(value)
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+
+}
+
+
+/* =====================================================
+   MODAL EVENTS
+===================================================== */
 
 document
     .getElementById("createModal")
-    .addEventListener("click",function(e){
+    .addEventListener(
+        "click",
+        function(event){
 
-        if(e.target === this){
-            closeModal();
+            if(event.target === this){
+                closeModal();
+            }
+
         }
-
-    });
+    );
 
 
 document
     .getElementById("registerModal")
-    .addEventListener("click",function(e){
+    .addEventListener(
+        "click",
+        function(event){
 
-        if(e.target === this){
-            closeRegister();
+            if(event.target === this){
+                closeRegister();
+            }
+
         }
+    );
 
-    });
 
-
-/* =========================
+/* =====================================================
    INITIALIZE
-========================= */
+===================================================== */
 
-renderEvents();
+if(currentUser){
 
-renderTickets();
+    showApplication();
+
+}else{
+
+    document
+        .getElementById("authScreen")
+        .classList.remove("hidden");
+
+    document
+        .getElementById("app")
+        .classList.add("hidden");
+
+}
 
 </script>
 
